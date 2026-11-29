@@ -96,10 +96,10 @@ def layout_spec(layout):
         return dict(bg=GREEN, windows=[(0, 460, 1080, 740, 0)], guest_win=0,
                     cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
                     cta=dict(x=200, y=1456, w=680, fill=ACCENT, ink=GREEN))
-    if layout == "B":
-        return dict(bg=ORANGE, windows=[(68, 392, 944, 860, 32)], guest_win=0,
-                    cap=dict(mode="over", bottom=1110, size=58),
-                    cta=dict(x=330, y=1330, w=560, fill=GREEN, ink=PAPER))
+    if layout == "B":  # Look B (orange): rounded green-edged frame, captions in a box beneath
+        return dict(bg=ORANGE, windows=[(40, 468, 1000, 730, 32)], guest_win=0,
+                    cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=GREEN, ink=PAPER))
     if layout == "G":  # Look A (green) with the guest and Mike stacked
         return dict(bg=GREEN, windows=[(0, 456, 1080, 462, 0), (0, 924, 1080, 462, 0)],
                     guest_win=0,
@@ -213,12 +213,10 @@ def build_foreground(layout, spec, guest, desc, ep):
         name_box(d, gx + 24, gy + 24, guest, desc, HL["name"], HL["name_ink"], HL["name_ink"])
         ep_pill(d, gx + gw - 24, gy + 24, ep, fill=HL["pill"])
     elif layout == "B":
-        wordmark(d, W / 2, HEAD_Y + 10, 76, GREEN)
-        d.rounded_rectangle((60, 384, 1019, 1259), radius=40, outline=GREEN, width=8)
-        name_box(d, gx + 20, gy + 20, guest, desc, GREEN, PAPER, ORANGE)
-        ep_pill(d, gx + gw - 20, gy + 20, ep)
-        badge = artwork_tile(220, 7, GREEN, 4)
-        fg.alpha_composite(badge, (40 - 40, 1150 - 40))
+        header(fg, d, GREEN, GREEN)
+        d.rounded_rectangle((gx - 4, gy - 4, gx + gw + 3, gy + gh + 3), radius=36, outline=GREEN, width=8)
+        name_box(d, gx + 24, gy + 24, guest, desc, GREEN, PAPER, ORANGE)
+        ep_pill(d, gx + gw - 24, gy + 24, ep)
     cta(d, spec["cta"])
     return fg
 
