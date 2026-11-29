@@ -131,3 +131,40 @@ Use three channels: Instagram (Reel, shared to feed), the Facebook page "My Time
 
 ## Instagram safe zones (all layouts, from 29 Nov 2026)
 Instagram's profile grid shows a 3:4 centre crop of the 9:16 clip (y 240-1680 of 1920); the opened reel's account/audio overlay covers about the top 250 px and its caption area the bottom ~350 px; the reel icon sits top right and the view count bottom left of each grid tile. make_clip.py therefore keeps everything between y 262 and 1560: compact header (artwork tile + wordmark + THE DIG! tag) at y 270, video window from y ~460, caption box ~1222, button ~1456. Nothing in the top-right or bottom-left corners. Choose the Instagram grid cover with `thumbnailOffset` (ms) on the IG video asset, ideally a frame showing the guest.
+
+## Weekly programme and posting guide (from 29 Nov 2026)
+Source: John's "My Time Capsule – Social Posting Guide" (claude.ai artifact 8cWyw7BUTRmTQLFfw3XXzq). Rules below are the working version; the guide has the evidence.
+
+### Buffer limits (checked 29 Nov 2026)
+Free plan = 3 channels, **10 scheduled posts per channel** (11 across the three channels were scheduled without error, so it is not a total of 10). Drafts do not count. Never schedule more than ~7 days ahead; before scheduling, count each channel's `scheduled` posts with list_posts and stop (leave the rest as drafts and tell John) if a channel already has 9. Sent posts free their slot.
+
+### Weekly cadence (one clip a day in release week, spread over five days)
+| Day | Post | Made by |
+|---|---|---|
+| Sat (before release) | optional 15–30 s "guess who's next" teaser for the following Monday's guest, or John's personal post (he supplies the idea; never invent one) | Monday task / John |
+| Mon (release) | clip 1: strongest hook | Saturday task |
+| Tue | clip 2: different angle (cream->green look change) | Saturday task |
+| Wed | clip 3: funny, self-contained | Monday task |
+| Thu | clip 4: topical tie-in, or the five-things format (what they bury / keep) | Monday task |
+| Fri | The Dig release clip | Wednesday task |
+| Sun | second Dig clip | Wednesday task |
+A clip that is doing well can be re-posted later as a re-cut; never post the same clip twice, and never three clips of the same anecdote in a row.
+Looks: no two consecutive days alike. Main show: cream (D/E), green (A/G), orange (B), cream. Dig: navy (A/G), pink (H), navy.
+
+### Slots (Europe/London) and the lunchtime-vs-6pm test
+Facebook 12:30 and X 14:00 every post. Instagram: **even ISO week = 12:30, odd ISO week = 18:00** (ISO week 49 = 30 Nov 2026 -> 18:00; week 50 -> 12:30; and so on). Dig Friday/Sunday follow the same Instagram rule. Tag nothing about the test in the caption; it is recorded in the log.
+
+### Choosing the moment (rank in this order)
+1. A surprising claim or story the guest tells, understandable by someone who has never heard of them. 2. A topical tie-in (current show, book, tour, news, award). 3. Nostalgia (loved show, place, memory). 4. A funny self-contained exchange. 5. Our own format: the five things, four to keep and one to bury. Use OpusClip scores only to shortlist, choose by reading the transcript. Length 60–90 s for main clips (35–60 minimum if the moment is short, and say so); 15–40 s only for teasers. **The first 3 seconds must carry the strongest line**: start on the story, not a greeting; check frame 0 and the first caption.
+
+### Captions
+Order: hook line first (a surprising claim, story or question), then one line of context with the guest tagged, then the link line. Never open with "Episode X is out now" or write an "out now" card. 0–2 hashtags per post (alternate 0, 1 and 2 so the hashtag test has data; Table Manners uses none). Episode number in every caption; FB and X carry the episode link, Instagram says "Link in bio". Re-read the clip's final transcript and quote only what is said (fix ASR slips such as "death" for "deaf" by ear/context and tell John about any line you are unsure of).
+
+### Tags (apply to every post with tagIds)
+guest clip 6b0c38c6fdca5b4894d6b46f, teaser 6b0c38c6ccd886702800b189, personal 6b0c38c6f3fb6202563c43ba, milestone 6b0c38c7f3fb6202563c43ef, announcement 6b0c38c77409e3e8628425aa, the dig 6b0c38c73e3c740122bb54d4 (add "the dig" as well as "guest clip" on Dig clips).
+
+### Scheduling rule for the automated tasks
+John has asked for the weekly programme to run itself: each production task schedules the posts it makes straight away at the slots above (FB, X and IG), never in the past (if a slot has passed use the next sensible one), and then sends John one notification listing every post and time so he can veto or edit in Buffer. John adds Instagram collaborators himself in Buffer's editor on the scheduled Instagram posts, so every notification reminds him to do that. If something is wrong (recording missing, moment not in the finished episode, a channel at 9 scheduled posts) leave drafts and notify.
+
+### Log and monthly review
+`tools/mtc-social-clips/post-log.csv` in this repo holds one row per sent post (columns in its header). The Monday "Social log" task appends rows for posts sent 7+ days ago using list_posts with includeMetrics, and on the first Monday of each month sends John the top 3 and bottom 3 posts by reach and one thing to change next month. Judge X only on posts sent through Buffer.
