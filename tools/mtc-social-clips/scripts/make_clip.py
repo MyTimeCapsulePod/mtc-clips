@@ -76,33 +76,39 @@ def run(cmd):
 # ---------- layout geometry ----------
 
 def layout_spec(layout):
-    """Video windows (x, y, w, h, radius) plus where the overlays go."""
+    """Video windows (x, y, w, h, radius) plus where the overlays go.
+
+    Instagram safe zones (1080x1920): the profile grid shows a 3:4 centre crop (y 240-1680),
+    the opened reel's account/audio overlay covers about the top 250 px and its caption area the
+    bottom ~350 px; the reel icon (top right) and view count (bottom left) sit on the grid tile.
+    So everything that matters lives between y 262 and y 1560: header first, then video,
+    captions, button."""
     if layout == "D":
-        return dict(bg=PAPER, windows=[(0, 260, 1080, 1000, 0)], guest_win=0,
-                    cap=dict(mode="box", top=1282, size=58, chars=27, maxlines=2),
-                    cta=dict(x=200, y=1532, w=680, fill=GREEN, ink=PAPER))
+        return dict(bg=PAPER, windows=[(0, 460, 1080, 740, 0)], guest_win=0,
+                    cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=GREEN, ink=PAPER))
     if layout == "E":
-        return dict(bg=PAPER, windows=[(0, 250, 1080, 578, 0), (0, 834, 1080, 576, 0)],
+        return dict(bg=PAPER, windows=[(0, 456, 1080, 462, 0), (0, 924, 1080, 462, 0)],
                     guest_win=0,
-                    cap=dict(mode="seam", seam=831, size=56, chars=27, maxlines=2),
-                    cta=dict(x=200, y=1462, w=680, fill=GREEN, ink=PAPER))
+                    cap=dict(mode="seam", seam=921, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1424, w=680, fill=GREEN, ink=PAPER))
     if layout == "A":
-        return dict(bg=GREEN, windows=[(0, 300, 1080, 960, 0)], guest_win=0,
-                    cap=dict(mode="box", top=1282, size=58, chars=27, maxlines=2),
-                    cta=dict(x=200, y=1532, w=680, fill=ACCENT, ink=GREEN))
+        return dict(bg=GREEN, windows=[(0, 460, 1080, 740, 0)], guest_win=0,
+                    cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=ACCENT, ink=GREEN))
     if layout == "B":
-        return dict(bg=ORANGE, windows=[(68, 278, 944, 994, 32)], guest_win=0,
-                    cap=dict(mode="over", bottom=1280 - 150, size=62),
-                    cta=dict(x=330, y=1310, w=560, fill=GREEN, ink=PAPER))
+        return dict(bg=ORANGE, windows=[(68, 392, 944, 860, 32)], guest_win=0,
+                    cap=dict(mode="over", bottom=1110, size=58),
+                    cta=dict(x=330, y=1330, w=560, fill=GREEN, ink=PAPER))
     if layout == "G":  # Look A (green) with the guest and Mike stacked
-        return dict(bg=GREEN, windows=[(0, 290, 1080, 576, 0), (0, 872, 1080, 576, 0)],
+        return dict(bg=GREEN, windows=[(0, 456, 1080, 462, 0), (0, 924, 1080, 462, 0)],
                     guest_win=0,
-                    cap=dict(mode="seam", seam=869, size=56, chars=27, maxlines=2),
-                    cta=dict(x=200, y=1490, w=680, fill=ACCENT, ink=GREEN))
+                    cap=dict(mode="seam", seam=921, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1424, w=680, fill=ACCENT, ink=GREEN))
     if layout == "H":  # second Dig look: rounded video frame on a coloured background
-        return dict(bg=HL["bg"], windows=[(40, 310, 1000, 930, 32)], guest_win=0,
-                    cap=dict(mode="box", top=1262, size=58, chars=27, maxlines=2),
-                    cta=dict(x=200, y=1510, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
+        return dict(bg=HL["bg"], windows=[(40, 468, 1000, 730, 32)], guest_win=0,
+                    cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
     raise SystemExit("layout must be D, E, A, B, G or H")
 
 
@@ -129,10 +135,10 @@ def ep_pill(d, right, y, ep, fill=None):
 
 def cta(d, spec):
     x, y, w = spec["x"], spec["y"], spec["w"]
-    d.rounded_rectangle((x, y, x + w, y + 100), radius=50, fill=spec["fill"])
-    f = font("ExtraBold", 42)
+    d.rounded_rectangle((x, y, x + w, y + 92), radius=46, fill=spec["fill"])
+    f = font("ExtraBold", 40)
     label = "Full episode out now"
-    d.text((x + (w - text_w(d, label, f)) / 2, y + 22), label, font=f, fill=spec["ink"])
+    d.text((x + (w - text_w(d, label, f)) / 2, y + 20), label, font=f, fill=spec["ink"])
 
 
 def wordmark(d, cx, y, size, ink):
@@ -154,6 +160,24 @@ def artwork_tile(size, border, border_col, angle):
     return shadow  # draw at (x - 40, y - 40)
 
 
+HEAD_Y = 270   # top of the header block; keeps it below Instagram's opened-reel overlay and inside the grid crop
+
+
+def header(fg, d, ink, tile_border, tag_fill=None):
+    """Artwork tile + wordmark (+ THE DIG! tag) in a compact row at HEAD_Y."""
+    tile = artwork_tile(150, 5, tile_border, 3)
+    fg.alpha_composite(tile, (64 - 40, HEAD_Y - 40))
+    f = font("wordmark", 58)
+    if DIG:
+        d.text((250, HEAD_Y + 10), "MY TIME CAPSULE", font=f, fill=ink)
+        ft = font("ExtraBold", 30)
+        tw = text_w(d, "THE DIG!", ft) + 48
+        d.rounded_rectangle((250, HEAD_Y + 86, 250 + tw, HEAD_Y + 142), radius=28, fill=tag_fill)
+        d.text((250 + 24, HEAD_Y + 91), "THE DIG!", font=ft, fill=PAPER)
+    else:
+        d.text((250, HEAD_Y + 52), "MY TIME CAPSULE", font=f, fill=ink)
+
+
 def build_foreground(layout, spec, guest, desc, ep):
     fg = Image.new("RGBA", (W, H), spec["bg"])
     # punch transparent windows for the video
@@ -169,23 +193,11 @@ def build_foreground(layout, spec, guest, desc, ep):
 
     gx, gy, gw, gh, _ = spec["windows"][spec["guest_win"]]
     if layout in ("D", "E"):
-        tile = artwork_tile(190, 6, "#ffffff", 3)
-        fg.alpha_composite(tile, (70 - 40, 26 - 40))
-        d.text((322, 98), "MY TIME CAPSULE", font=font("wordmark", 64), fill=INK)
-        name_box(d, gx + 36, gy + 36, guest, desc, ORANGE, GREEN, GREEN)
-        ep_pill(d, gx + gw - 36, gy + 36, ep)
+        header(fg, d, INK, "#ffffff")
+        name_box(d, gx + 36, gy + 28, guest, desc, ORANGE, GREEN, GREEN)
+        ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout in ("A", "G"):
-        tile = artwork_tile(210, 6, PAPER, 3)
-        fg.alpha_composite(tile, (70 - 40, 46 - 40))
-        f = font("wordmark", 64)
-        if DIG:
-            d.text((340, 84), "MY TIME CAPSULE", font=f, fill=PAPER)
-            ft = font("ExtraBold", 36)
-            tw = text_w(d, "THE DIG!", ft) + 56
-            d.rounded_rectangle((340, 186, 340 + tw, 252), radius=33, fill=TEAL)
-            d.text((340 + 28, 192), "THE DIG!", font=ft, fill=PAPER)
-        else:
-            d.text((340, 128), "MY TIME CAPSULE", font=f, fill=PAPER)
+        header(fg, d, PAPER, PAPER, TEAL)
         if layout == "G":
             for (_, wy, _, wh, _) in spec["windows"]:
                 d.rectangle((0, wy, W, wy + 5), fill=LINE)
@@ -193,25 +205,19 @@ def build_foreground(layout, spec, guest, desc, ep):
         else:
             d.rectangle((0, gy, W, gy + 5), fill=LINE)
             d.rectangle((0, gy + gh - 6, W, gy + gh - 1), fill=LINE)
-        name_box(d, gx + 36, gy + 36, guest, desc, ACCENT, GREEN, GREEN)
-        ep_pill(d, gx + gw - 36, gy + 36, ep)
+        name_box(d, gx + 36, gy + 28, guest, desc, ACCENT, GREEN, GREEN)
+        ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout == "H":
-        tile = artwork_tile(210, 6, HL["tile_border"], 3)
-        fg.alpha_composite(tile, (70 - 40, 46 - 40))
-        d.text((340, 84), "MY TIME CAPSULE", font=font("wordmark", 64), fill=HL["ink"])
-        ft = font("ExtraBold", 36)
-        tw = text_w(d, "THE DIG!", ft) + 56
-        d.rounded_rectangle((340, 186, 340 + tw, 252), radius=33, fill=HL["tag"])
-        d.text((340 + 28, 192), "THE DIG!", font=ft, fill=PAPER)
+        header(fg, d, HL["ink"], HL["tile_border"], HL["tag"])
         d.rounded_rectangle((gx - 4, gy - 4, gx + gw + 3, gy + gh + 3), radius=36, outline=HL["frame"], width=8)
         name_box(d, gx + 24, gy + 24, guest, desc, HL["name"], HL["name_ink"], HL["name_ink"])
         ep_pill(d, gx + gw - 24, gy + 24, ep, fill=HL["pill"])
     elif layout == "B":
-        wordmark(d, W / 2, 118, 84, GREEN)
-        d.rounded_rectangle((60, 270, 1019, 1279), radius=40, outline=GREEN, width=8)
+        wordmark(d, W / 2, HEAD_Y + 10, 76, GREEN)
+        d.rounded_rectangle((60, 384, 1019, 1259), radius=40, outline=GREEN, width=8)
         name_box(d, gx + 20, gy + 20, guest, desc, GREEN, PAPER, ORANGE)
         ep_pill(d, gx + gw - 20, gy + 20, ep)
-        badge = artwork_tile(240, 7, GREEN, 4)
+        badge = artwork_tile(220, 7, GREEN, 4)
         fg.alpha_composite(badge, (40 - 40, 1150 - 40))
     cta(d, spec["cta"])
     return fg
