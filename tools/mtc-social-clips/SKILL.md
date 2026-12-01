@@ -35,6 +35,8 @@ The Dig is the Friday companion show. Its clips use the same designs in the colo
 
 ## Choosing the section
 
+**No spoilers (John, 1 Dec 2026):** never choose a moment that reveals what a guest chooses to keep or bury, or (on The Dig) where they decide to bury their capsule. That reveal is what the full episode is for. A clip about the five-things *format*, or a story around it that stops short of the answer, is fine; a clip where the guest says what they would bury is not. Check the transcript for the reveal before choosing, and never put the answer in a caption either. (Ep. 616's "assumption" clip was kept as an exception because John liked it; don't treat it as precedent.)
+
 Always take the clip from the main bulk of the conversation, never the first or last few minutes, which are often cut from the finished episode. Check the transcript for swearing and avoid it.
 
 ## The video
@@ -145,7 +147,7 @@ Free plan = 3 channels, **10 scheduled posts per channel** (11 across the three 
 | Mon (release) | clip 1: strongest hook | Saturday task |
 | Tue | clip 2: different angle (cream->green look change) | Saturday task |
 | Wed | clip 3: funny, self-contained | Monday task |
-| Thu | clip 4: topical tie-in, or the five-things format (what they bury / keep) | Monday task |
+| Thu | clip 4: topical tie-in (current show, book, tour, award) or a nostalgic story; never what they bury or keep | Monday task |
 | Fri | The Dig release clip | Wednesday task |
 | Sun | second Dig clip | Wednesday task |
 A clip that is doing well can be re-posted later as a re-cut; never post the same clip twice, and never three clips of the same anecdote in a row.
@@ -155,10 +157,11 @@ Looks: no two consecutive days alike. Main show: cream (D/E), green (A/G), orang
 Facebook 12:30 and X 14:00 every post. Instagram: **even ISO week = 12:30, odd ISO week = 18:00** (ISO week 49 = 30 Nov 2026 -> 18:00; week 50 -> 12:30; and so on). Dig Friday/Sunday follow the same Instagram rule. Tag nothing about the test in the caption; it is recorded in the log.
 
 ### Choosing the moment (rank in this order)
-1. A surprising claim or story the guest tells, understandable by someone who has never heard of them. 2. A topical tie-in (current show, book, tour, news, award). 3. Nostalgia (loved show, place, memory). 4. A funny self-contained exchange. 5. Our own format: the five things, four to keep and one to bury. Use OpusClip scores only to shortlist, choose by reading the transcript. Length 60–90 s for main clips (35–60 minimum if the moment is short, and say so); 15–40 s only for teasers. **The first 3 seconds must carry the strongest line**: start on the story, not a greeting; check frame 0 and the first caption.
+1. A surprising claim or story the guest tells, understandable by someone who has never heard of them. 2. A topical tie-in (current show, book, tour, news, award). 3. Nostalgia (loved show, place, memory). 4. A funny self-contained exchange. 5. Our own format (the five things, four to keep and one to bury), only as a story around the choice, never the reveal itself (see No spoilers). Use OpusClip scores only to shortlist, choose by reading the transcript. Length 60–90 s for main clips (35–60 minimum if the moment is short, and say so); 15–40 s only for teasers. **The first 3 seconds must carry the strongest line**: start on the story, not a greeting; check frame 0 and the first caption.
 
 ### Captions
-Order: hook line first (a surprising claim, story or question), then one line of context with the guest tagged, then the link line. Never open with "Episode X is out now" or write an "out now" card. 0–2 hashtags per post (alternate 0, 1 and 2 so the hashtag test has data; Table Manners uses none). Episode number in every caption; FB and X carry the episode link, Instagram says "Link in bio". Re-read the clip's final transcript and quote only what is said (fix ASR slips such as "death" for "deaf" by ear/context and tell John about any line you are unsure of).
+**The video already shows the moment, so the caption must not retell or describe it** (John, 1 Dec 2026: captions that said what was happening on screen were rejected as confusing). Give the viewer what the video can't: a hook that makes them stop (a question to the audience works well, e.g. "Has a live caption ever got you hilariously wrong?"), who the guest is and which episode, and the link. Don't give away what the guest chooses to bury or keep.
+Order: hook line first (a question or teaser, not a summary of the clip), then one line of context with the guest tagged, then the link line. Never open with "Episode X is out now" or write an "out now" card. 0–2 hashtags per post (alternate 0, 1 and 2 so the hashtag test has data; Table Manners uses none). Episode number in every caption; FB and X carry the episode link, Instagram says "Link in bio". Re-read the clip's final transcript and quote only what is said (fix ASR slips such as "death" for "deaf" by ear/context and tell John about any line you are unsure of).
 
 ### Tags (apply to every post with tagIds)
 guest clip 6b0c38c6fdca5b4894d6b46f, teaser 6b0c38c6ccd886702800b189, personal 6b0c38c6f3fb6202563c43ba, milestone 6b0c38c7f3fb6202563c43ef, announcement 6b0c38c77409e3e8628425aa, the dig 6b0c38c73e3c740122bb54d4 (add "the dig" as well as "guest clip" on Dig clips).
