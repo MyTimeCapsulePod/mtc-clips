@@ -177,3 +177,8 @@ John has asked for the weekly programme to run itself: each production task sche
 - Check who is on screen with a thumbnail strip every 2-3 s; Zoom cuts to Mike's laughing face while the guest speaks. Pick the Instagram cover from a frame where the guest is on screen and the caption box is not empty.
 - Dropbox download links are single use and expire in 15 minutes: download each file once, straight away.
 - If a guest's X handle can't be found, use their plain name on X rather than guessing.
+
+### Lesson: keep the OTHER speaker's laughter and sound (Dig Ep. 29 v2, 2 Dec 2026)
+- Never gate in only the guest's track. When the video cuts to Mike (or a laugh/"Yes."), his audio must be there too, or the clip sounds like it cuts out. John spotted this on the first Ep. 29 clips.
+- Use `scripts/assemble_dig_clip_with_both_speakers.py`: it finds sound bursts on each person's own Zoom track (Mike's track is very quiet, about -66 dB threshold), keeps them (so a punchline laugh is not jump-cut away), lifts each of Mike's bursts to a clear level and mixes them under the guest at -18.
+- Whisper does not caption laughs or Mike's one-word "Yes." - leave those uncaptioned.
