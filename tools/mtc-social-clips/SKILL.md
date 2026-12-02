@@ -182,3 +182,7 @@ John has asked for the weekly programme to run itself: each production task sche
 - Never gate in only the guest's track. When the video cuts to Mike (or a laugh/"Yes."), his audio must be there too, or the clip sounds like it cuts out. John spotted this on the first Ep. 29 clips.
 - Use `scripts/assemble_dig_clip_with_both_speakers.py`: it finds sound bursts on each person's own Zoom track (Mike's track is very quiet, about -66 dB threshold), keeps them (so a punchline laugh is not jump-cut away), lifts each of Mike's bursts to a clear level and mixes them under the guest at -18.
 - Whisper does not caption laughs or Mike's one-word "Yes." - leave those uncaptioned.
+
+### Standing rules from John (2 Dec 2026)
+- Always keep the other speaker's laughter and sound in every clip (see the lesson above).
+- Aim for about 40-50 seconds per clip. This is a target, not a strict limit: go longer when the moment is worth it (e.g. a story that needs its punchline), but don't let a clip drift to 75+ seconds when a natural earlier ending exists.
