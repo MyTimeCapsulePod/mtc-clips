@@ -171,3 +171,9 @@ John has asked for the weekly programme to run itself: each production task sche
 
 ### Log and monthly review
 `tools/mtc-social-clips/post-log.csv` in this repo holds one row per sent post (columns in its header). The Monday "Social log" task appends rows for posts sent 7+ days ago using list_posts with includeMetrics, and on the first Monday of each month sends John the top 3 and bottom 3 posts by reach and one thing to change next month. Judge X only on posts sent through Buffer.
+
+## Dig Ep. 29 lessons (2 Dec 2026)
+- `scripts/assemble_dig_clip.py NAME START END [cutA-cutB ...]` builds an active-speaker Dig clip source from one guest track (paths at the top of the script): word-window jump cuts, gated + loudnorm -18 audio, 0.6 s silent tail after the last word, extra `a-b` source-second cuts for dead air found with `ffmpeg silencedetect` (word gaps are unreliable, whisper stretches words over pauses). Then run make_clip.py on the assembled mp4 with `--start 0 --end <duration>`, fix names in the words json (compare small.en with medium.en), re-run with `--words`.
+- Check who is on screen with a thumbnail strip every 2-3 s; Zoom cuts to Mike's laughing face while the guest speaks. Pick the Instagram cover from a frame where the guest is on screen and the caption box is not empty.
+- Dropbox download links are single use and expire in 15 minutes: download each file once, straight away.
+- If a guest's X handle can't be found, use their plain name on X rather than guessing.
