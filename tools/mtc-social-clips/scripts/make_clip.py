@@ -105,11 +105,16 @@ def layout_spec(layout):
                     guest_win=0,
                     cap=dict(mode="seam", seam=921, size=54, chars=28, maxlines=2),
                     cta=dict(x=200, y=1424, w=680, fill=ACCENT, ink=GREEN))
+    if layout == "J":  # Look B (orange) with the guest and Mike stacked
+        return dict(bg=ORANGE, windows=[(0, 456, 1080, 462, 0), (0, 924, 1080, 462, 0)],
+                    guest_win=0,
+                    cap=dict(mode="seam", seam=921, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1424, w=680, fill=GREEN, ink=PAPER))
     if layout == "H":  # second Dig look: rounded video frame on a coloured background
         return dict(bg=HL["bg"], windows=[(40, 468, 1000, 730, 32)], guest_win=0,
                     cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
                     cta=dict(x=200, y=1456, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
-    raise SystemExit("layout must be D, E, A, B, G or H")
+    raise SystemExit("layout must be D, E, A, B, G, H or J")
 
 
 # ---------- static foreground (everything except video and captions) ----------
@@ -206,6 +211,13 @@ def build_foreground(layout, spec, guest, desc, ep):
             d.rectangle((0, gy, W, gy + 5), fill=LINE)
             d.rectangle((0, gy + gh - 6, W, gy + gh - 1), fill=LINE)
         name_box(d, gx + 36, gy + 28, guest, desc, ACCENT, GREEN, GREEN)
+        ep_pill(d, gx + gw - 36, gy + 28, ep)
+    elif layout == "J":
+        header(fg, d, GREEN, GREEN)
+        for (_, wy, _, wh, _) in spec["windows"]:
+            d.rectangle((0, wy, W, wy + 5), fill=GREEN)
+            d.rectangle((0, wy + wh - 6, W, wy + wh - 1), fill=GREEN)
+        name_box(d, gx + 36, gy + 28, guest, desc, GREEN, PAPER, ORANGE)
         ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout == "H":
         header(fg, d, HL["ink"], HL["tile_border"], HL["tag"])
@@ -366,7 +378,7 @@ def main():
     ap.add_argument("--video", required=True, help="Zoom recording (any size)")
     ap.add_argument("--start", help="clip start in the recording, e.g. 12:03.5")
     ap.add_argument("--end", help="clip end in the recording")
-    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H"])
+    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H", "J"])
     ap.add_argument("--guest", required=True, help="guest name as it should appear")
     ap.add_argument("--desc", default="", help='short description, e.g. "World-renowned cellist"')
     ap.add_argument("--ep", required=True, help="episode number from the MTC - Guests sheet")
@@ -431,7 +443,7 @@ def main():
 
         # crops for each video window
         crops = []
-        if a.layout in ("E", "G"):
+        if a.layout in ("E", "G", "J"):
             half = (0, 0, sw // 2, sh), (sw // 2, 0, sw - sw // 2, sh)
             g_def, m_def = (half[0], half[1]) if a.guest_side == "left" else (half[1], half[0])
             crops.append(tuple(map(int, a.guest_crop.split(":"))) if a.guest_crop else g_def)

@@ -15,7 +15,7 @@ My Time Capsule is a weekly podcast hosted by Michael Fenton Stevens (no hyphen 
 
 ## Finding the moment
 
-Use the episode's transcript with word timings (for example from OpusClip) and the Zoom audio to search; this is much cheaper than watching video. Download the full Zoom video only once a moment is chosen. If asked for laughs, look for jokes and funny exchanges in the text, and be honest if there is no real laughter, offering the best candidates. Aim for 35 to 60 seconds with a hook at the start.
+Use the episode's transcript with word timings (for example from OpusClip) and the Zoom audio to search; this is much cheaper than watching video. Download the full Zoom video only once a moment is chosen. If asked for laughs, look for jokes and funny exchanges in the text, and be honest if there is no real laughter, offering the best candidates. Real laughter shows up as `LAUGHTER` tags in a base.en transcript and as loud non-transcribed bursts in a 100 ms energy envelope of the audio; confirm by looking at frames (both faces laughing). Funny "laughs" moments are often the guest/Mike banter about marriage, family or daily life, not the five things (which are spoilers). Aim for 35 to 60 seconds with a hook at the start.
 
 ## Second Dig look (layout H)
 
@@ -89,7 +89,7 @@ python3 scripts/make_clip.py --video zoom.mp4 --start 12:03 --end 12:55 \
   --ep 616 --out evelyn-timpani.mp4
 ```
 
-- `--layout`: D, E, A, B or G, following the rules above. **G is Look A (green) with the guest on top and Mike below**, for second clips of side-by-side recordings (use `--guest-crop 0:180:640:360 --mike-crop 640:180:640:360` for a 1280×720 Zoom gallery view with black bars). Look B stays a single video.
+- `--layout`: D, E, A, B, G or J, following the rules above. **J is Look B (orange) with the guest on top and Mike below** (same stacked crops as E/G): use it for the orange clip whenever Mike does a lot of the talking, so both speakers are on screen (John's feedback 7 Dec 2026: a single-video orange clip of a Mike-heavy exchange showed only the guest). **G is Look A (green) with the guest on top and Mike below**, for second clips of side-by-side recordings (use `--guest-crop 0:180:640:360 --mike-crop 640:180:640:360` for a 1280×720 Zoom gallery view with black bars). Look B is a single video unless Mike talks a lot, then use J.
 - `--start` / `--end`: where the moment sits in the recording.
 - The first run transcribes the clip and saves `<out>.words.json`. Read it and fix any misheard words, especially names. Then run the same command again with `--words <out>.words.json`.
 - **Layout E:** by default the guest is the left half of a side-by-side recording and Mike is the right half. Use `--guest-side right` to swap them, or give exact areas with `--guest-crop x:y:w:h` and `--mike-crop x:y:w:h`.
