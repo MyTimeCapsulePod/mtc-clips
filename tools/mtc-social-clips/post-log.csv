@@ -1,3 +1,20 @@
 date,platform,guest_or_episode,clip_type,hook_style,time,reach,views,avg_watch_s,reactions,comments,shares,saves,test,buffer_post_id
-2026-11-27,Instagram,Rosie Holt The Dig ep 28,guest clip,name-first,18:06,2282,3175,11.5,66,1,3,5,none,
-2026-11-26,Instagram,Gautier Capucon ep 615,guest clip,name-first,18:06,181,208,2.7,5,0,1,0,none,
+2026-11-30,Instagram,Evelyn Glennie ep 616,guest clip,name-first,18:11,1316,1877,8.24,53,1,1,4,6pm hashtags=2,6b057684a072af0f23d273a0
+2026-11-30,X,Evelyn Glennie ep 616,guest clip,name-first,14:04,,631,,12,1,6,,hashtags=0,6b05790ca072af0f23d3951d
+2026-11-30,Facebook,Evelyn Glennie ep 616,guest clip,name-first,12:31,1074,1229,,5,0,3,,hashtags=2,6b05790b98255767f868944c
+2026-11-29,Instagram,Rosie Holt The Dig ep 28,guest clip,hook-first,18:01,486,663,4.05,5,0,3,0,6pm hashtags=2,6b0c25c2ddde5ee10f2ba094
+2026-11-29,X,Rosie Holt The Dig ep 28,guest clip,name-first,14:30,,612,,6,0,5,,hashtags=0,6b0c25c2ddde5ee10f2ba055
+2026-11-29,Facebook,Rosie Holt The Dig ep 28,guest clip,hook-first,14:15,272,277,,2,0,0,,hashtags=2,6b0c25c1d3271b9fa2217fbb
+2026-11-27,Instagram,Rosie Holt The Dig ep 28,guest clip,name-first,18:06,3996,5289,11.9,119,5,4,6,6pm hashtags=4,6b072411f0d53020a1e740c6
+2026-11-27,X,Rosie Holt The Dig ep 28,guest clip,name-first,14:02,,638,,5,0,5,,hashtags=0,6b0724115e4da1697fd76951
+2026-11-27,Facebook,Rosie Holt The Dig ep 28,guest clip,name-first,12:31,834,930,,2,0,0,,hashtags=3,6b072410827512a7c4c7c775
+2026-11-26,Instagram,Gautier Capucon ep 615,guest clip,name-first,18:38,,,,,,,,6pm hashtags=4,6b06cb045c2b0910f4e6b309
+2026-11-26,Instagram,Gautier Capucon ep 615,guest clip,name-first,18:06,199,248,4.18,6,0,1,0,6pm hashtags=4,6b0969ba07518d2e31e15441
+2026-11-26,X,Gautier Capucon ep 615,guest clip,name-first,14:03,,435,,8,0,2,,hashtags=0,6b06cb038b4ec79f7fe2043a
+2026-11-26,Facebook,Gautier Capucon ep 615,guest clip,name-first,12:31,225,246,,0,0,0,,hashtags=3,6b06cb039bcf64173e753060
+2026-11-25,Instagram,Charlie Baker The Dig ep 27,guest clip,name-first,18:03,454,535,7.32,7,0,1,0,6pm hashtags=4,6b06d15397b445a044f0de5b
+2026-11-25,X,Charlie Baker The Dig ep 27,guest clip,name-first,14:00,,1046,,12,0,6,,hashtags=0,6b06d1511deee71c1237630e
+2026-11-25,Facebook,Charlie Baker The Dig ep 27,guest clip,name-first,13:30,239,255,,1,0,0,,hashtags=3,6b06d14f8617f140ca1d5e8d
+2026-11-24,Instagram,Gautier Capucon ep 615,guest clip,name-first,13:29,470,763,4.53,12,0,5,3,hashtags=4,6b047d4a4c7bbdb80d435814
+2026-11-24,X,Gautier Capucon ep 615,guest clip,name-first,13:28,,447,,5,0,5,,hashtags=0,6b05790cc8c7c96bc99265c8
+2026-11-24,Facebook,Gautier Capucon ep 615,guest clip,name-first,13:28,336,360,,3,0,0,,hashtags=3,6b05790ba072af0f23d3949b
