@@ -395,6 +395,7 @@ def main():
     ap.add_argument("--dig-look", default="blue", choices=["blue", "grey", "pink"],
                     help="layout H (second Dig look): blue or grey background")
     ap.add_argument("--model", default="small.en", help="faster-whisper model for transcription")
+    ap.add_argument("--fade", type=float, default=0.3, help="length in seconds of the audio fade-out at the end (shorten it when another speaker comes in right after the last wanted word)")
     a = ap.parse_args()
 
     start, end = tsec(a.start), tsec(a.end)
@@ -468,7 +469,7 @@ def main():
             af.append(f"volume={a.mike_gain}dB:enable='{en}'")
             af.append("alimiter=limit=0.9:level=disabled")
         af.append("loudnorm=I=-16:TP=-1.5:LRA=7")
-        af.append(f"afade=t=out:st={max(duration - 0.35, 0):.2f}:d=0.3")
+        af.append(f"afade=t=out:st={max(duration - a.fade - 0.05, 0):.2f}:d={a.fade}")
         audio_filter = ",".join(af)
         cmd = (["ffmpeg", "-y", "-loglevel", "error"] + inp +
                ["-loop", "1", "-i", fg_path, "-f", "concat", "-safe", "0", "-i", caps,
