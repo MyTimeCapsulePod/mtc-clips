@@ -35,7 +35,7 @@ The Dig is the Friday companion show. Its clips use the same designs in the colo
 
 ## Choosing the section
 
-**Dig clips are different (John, 10 Dec 2026):** on The Dig the guest's keep/bury items were chosen on their earlier episode, so they are NOT spoilers; the only thing never to reveal on a Dig clip (or caption) is where the guest wants the capsule buried. Also: Zoom link glitches ("you glitched out", "can you hear me") are cut from the finished episode, so never use a moment that contains one.
+**Rules for THE DIG clips only (John, 10 Dec 2026; they do not apply to main-episode clips):** (1) on The Dig the guest's keep/bury items are NOT spoilers (they chose them on their earlier episode, so people already know); the only thing never to reveal in a Dig clip or its caption is where the guest wants the capsule buried. (2) Zoom link glitches ("you glitched out", "can you hear me") are cut from the finished Dig episode, so never use a Dig moment that contains one.
 
 **No spoilers on main-episode clips (John, 1 Dec 2026):** never choose a moment that reveals what a guest chooses to keep or bury, or (on The Dig) where they decide to bury their capsule. That reveal is what the full episode is for. A clip about the five-things *format*, or a story around it that stops short of the answer, is fine; a clip where the guest says what they would bury is not. Check the transcript for the reveal before choosing, and never put the answer in a caption either. (Ep. 616's "assumption" clip was kept as an exception because John liked it; don't treat it as precedent.)
 
