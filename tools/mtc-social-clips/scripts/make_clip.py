@@ -242,7 +242,8 @@ def group_words(words, max_chars=34, max_lines=2, max_gap=0.8):  # max_chars set
         t = w["word"].strip()
         gap = (w["start"] - cur[-1]["end"]) if cur else 0
         add = len(t) + (1 if line_len else 0)
-        if cur and (gap > max_gap or (line_len + add > max_chars and lines >= max_lines)):
+        # a word with "brk": true starts a new caption chunk (use it where the speaker changes)
+        if cur and (w.get("brk") or gap > max_gap or (line_len + add > max_chars and lines >= max_lines)):
             chunks.append(cur)
             cur, line_len, lines = [], 0, 1
             add = len(t)
