@@ -332,7 +332,8 @@ def build_captions(words, spec, tmp, duration):
             caption_image(ch, wi, spec).save(path)
             entries.append((path, start))
             n += 1
-        entries.append((blank, chunk_end))
+        if not nxt or chunk_end < nxt:  # a blank between back-to-back chunks would delay later captions
+            entries.append((blank, chunk_end))
     entries.sort(key=lambda e: e[1])
     lines, cur_t = [], 0.0
     first = entries[0][1] if entries else duration
