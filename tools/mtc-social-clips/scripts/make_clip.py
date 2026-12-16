@@ -114,7 +114,11 @@ def layout_spec(layout):
         return dict(bg=HL["bg"], windows=[(40, 468, 1000, 730, 32)], guest_win=0,
                     cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
                     cta=dict(x=200, y=1456, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
-    raise SystemExit("layout must be D, E, A, B, G, H or J")
+    if layout == "K":  # second Dig look with guest and Mike stacked, captions in the gap between them
+        return dict(bg=HL["bg"], windows=[(140, 440, 800, 424, 28), (140, 1012, 800, 424, 28)], guest_win=0,
+                    cap=dict(mode="gap", top=872, height=132, size=46, chars=34, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
+    raise SystemExit("layout must be D, E, A, B, G, H, J or K")
 
 
 # ---------- static foreground (everything except video and captions) ----------
@@ -224,6 +228,15 @@ def build_foreground(layout, spec, guest, desc, ep):
         d.rounded_rectangle((gx - 4, gy - 4, gx + gw + 3, gy + gh + 3), radius=36, outline=HL["frame"], width=8)
         name_box(d, gx + 24, gy + 24, guest, desc, HL["name"], HL["name_ink"], HL["name_ink"])
         ep_pill(d, gx + gw - 24, gy + 24, ep, fill=HL["pill"])
+    elif layout == "K":
+        header(fg, d, HL["ink"], HL["tile_border"], HL["tag"])
+        for (x, y, w, h, _) in spec["windows"]:
+            d.rounded_rectangle((x - 4, y - 4, x + w + 3, y + h + 3), radius=32, outline=HL["frame"], width=8)
+        # name box bottom right of the guest's window and pill top right, so neither covers the guest's face
+        bw = max(text_w(d, guest.upper(), font("ExtraBold", 40)), text_w(d, desc, font("Bold", 28))) + 56
+        name_box(d, gx + gw - bw - 16, gy + gh - (120 if desc else 74) - 16, guest, desc,
+                 HL["name"], HL["name_ink"], HL["name_ink"])
+        ep_pill(d, gx + gw - 16, gy + 16, ep, fill=HL["pill"])
     elif layout == "B":
         header(fg, d, GREEN, GREEN)
         d.rounded_rectangle((gx - 4, gy - 4, gx + gw + 3, gy + gh + 3), radius=36, outline=GREEN, width=8)
@@ -280,7 +293,7 @@ def caption_image(chunk_words, hi, spec):
     d = ImageDraw.Draw(img)
     size = cap["size"]
     texts = [w["word"].strip() for w in chunk_words]
-    max_w = 900 if cap["mode"] == "box" else 920
+    max_w = 900 if cap["mode"] in ("box", "gap") else 920
     while True:
         f = font("ExtraBold", size)
         lines = wrap(d, texts, f, max_w)
@@ -293,6 +306,9 @@ def caption_image(chunk_words, hi, spec):
         top = cap["top"] + 40
         d.rounded_rectangle((60, cap["top"], 1020, cap["top"] + block_h + 80),
                             radius=30, fill=(28, 22, 18, 200))
+    elif cap["mode"] == "gap":  # dark box in the space between two stacked videos
+        d.rounded_rectangle((60, cap["top"], 1020, cap["top"] + cap["height"]), radius=30, fill=(28, 22, 18, 225))
+        top = cap["top"] + (cap["height"] - block_h) // 2 - 4
     elif cap["mode"] == "seam":  # centred on the divide between the two stacked videos
         top = cap["seam"] - block_h // 2
     else:
@@ -380,7 +396,7 @@ def main():
     ap.add_argument("--video", required=True, help="Zoom recording (any size)")
     ap.add_argument("--start", help="clip start in the recording, e.g. 12:03.5")
     ap.add_argument("--end", help="clip end in the recording")
-    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H", "J"])
+    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H", "J", "K"])
     ap.add_argument("--guest", required=True, help="guest name as it should appear")
     ap.add_argument("--desc", default="", help='short description, e.g. "World-renowned cellist"')
     ap.add_argument("--ep", required=True, help="episode number from the MTC - Guests sheet")
@@ -407,7 +423,7 @@ def main():
         GREEN, TEAL, ORANGE, PAPER = "#0D1118", "#0558CE", "#FBC45F", "#E6E7E9"
         ACCENT, LINE = "#CAA3B8", "#D94E53"  # light pink (name box, button), darker pink (lines)
         ARTWORK = os.path.join(ROOT, "assets", "artwork-dig.png")
-    if a.layout == "H":
+    if a.layout in ("H", "K"):
         NAVY, BLUE, PINK, RED, GREY = "#0D1118", "#0558CE", "#CAA3B8", "#D94E53", "#E6E7E9"
         if a.dig_look == "blue":
             HL.update(bg=BLUE, ink=GREY, tag=NAVY, tile_border=GREY, frame=PINK, name=PINK, name_ink=NAVY,
@@ -446,7 +462,7 @@ def main():
 
         # crops for each video window
         crops = []
-        if a.layout in ("E", "G", "J"):
+        if a.layout in ("E", "G", "J", "K"):
             half = (0, 0, sw // 2, sh), (sw // 2, 0, sw - sw // 2, sh)
             g_def, m_def = (half[0], half[1]) if a.guest_side == "left" else (half[1], half[0])
             crops.append(tuple(map(int, a.guest_crop.split(":"))) if a.guest_crop else g_def)
