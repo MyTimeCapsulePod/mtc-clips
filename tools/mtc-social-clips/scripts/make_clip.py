@@ -6,6 +6,8 @@ Layouts
   E  cream, guest on top and Mike below (side-by-side Zoom recording)
   A  second-clip look: deep green, artwork tile at top left
   B  second-clip look: orange, framed video, artwork badge bottom left
+  X  Christmas Dig look: deep red, falling snow, gold-framed video, holly, Christmas artwork tile
+     (use with --dig; --guest is the gold title box, e.g. "The Turkey Song")
 
 Example
   python3 make_clip.py --video zoom.mp4 --start 12:03 --end 12:55 \
@@ -31,6 +33,7 @@ ARTWORK = os.path.join(ROOT, "assets", "artwork.jpg")
 W, H = 1080, 1920
 GREEN, TEAL, ORANGE, PAPER = "#355C45", "#22B1AB", "#FEA634", "#F2EEE6"
 INK = "#1f1f1f"
+XMAS = dict(red="#8C1C24", gold="#FBC45F", navy="#0D1118", cream="#F6EFE3", holly="#2E6B3B", berry="#D7262E")
 HL = {}  # second Dig look colours (layout H), set in main from --dig-look
 ACCENT = LINE = ORANGE  # name box / button, and thin lines (pinks in The Dig palette)
 DIG = False  # set by --dig: The Dig palette and artwork
@@ -119,7 +122,11 @@ def layout_spec(layout):
         return dict(bg=HL["bg"], windows=[(140, 440, 800, 424, 28), (140, 1012, 800, 424, 28)], guest_win=0,
                     cap=dict(mode="gap", top=872, height=132, size=46, chars=34, maxlines=2),
                     cta=dict(x=200, y=1456, w=680, fill=HL["btn"], ink=HL["btn_ink"]))
-    raise SystemExit("layout must be D, E, A, B, G, H, J or K")
+    if layout == "X":  # Christmas Dig look: red with snow, gold frame, captions in a box beneath
+        return dict(bg=XMAS["red"], windows=[(40, 468, 1000, 730, 32)], guest_win=0,
+                    cap=dict(mode="box", top=1222, size=54, chars=28, maxlines=2),
+                    cta=dict(x=200, y=1456, w=680, fill=XMAS["cream"], ink=XMAS["red"]))
+    raise SystemExit("layout must be D, E, A, B, G, H, J, K or X")
 
 
 # ---------- static foreground (everything except video and captions) ----------
@@ -198,6 +205,34 @@ def header(fg, d, ink, tile_border, tag_fill=None):
         d.text((250, HEAD_Y + 52), "MY TIME CAPSULE", font=f, fill=ink)
 
 
+def holly(fg, cx, cy, scale=1.0, angle=0):
+    """A holly sprig (two spiky leaves and three berries) centred on (cx, cy)."""
+    import math
+    size = int(260 * scale)
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size / 2
+    def leaf(rot):
+        pts, L, Wd, n = [], 115 * scale, 40 * scale, 5
+        for k in range(2 * n + 1):  # spiky outline: alternate points on the edge and notches
+            t = k / (2 * n)
+            x = -L * (1 - t) + 0  # from tip (-L) to base (0)
+            w = Wd * math.sin(math.pi * t) * (0.62 if k % 2 else 1.0)
+            pts.append((x, w))
+        pts += [(x, -w) for (x, w) in reversed(pts)]
+        r = math.radians(rot)
+        return [(c + x * math.cos(r) - y * math.sin(r), c + x * math.sin(r) + y * math.cos(r)) for x, y in pts]
+    for rot in (200, 330):
+        d.polygon(leaf(rot), fill=XMAS["holly"])
+    for dx, dy in ((-14, -6), (12, -10), (0, 12)):
+        r = 17 * scale
+        x, y = c + dx * scale * 1.3, c + dy * scale * 1.3
+        d.ellipse((x - r, y - r, x + r, y + r), fill=XMAS["berry"])
+        d.ellipse((x - r * 0.45, y - r * 0.55, x - r * 0.05, y - r * 0.15), fill=(255, 255, 255, 140))
+    im = im.rotate(angle, resample=Image.BICUBIC)
+    fg.alpha_composite(im, (int(cx - size / 2), int(cy - size / 2)))
+
+
 def build_foreground(layout, spec, guest, desc, ep):
     fg = Image.new("RGBA", (W, H), spec["bg"])
     # punch transparent windows for the video
@@ -248,6 +283,13 @@ def build_foreground(layout, spec, guest, desc, ep):
         name_box(d, gx + gw - bw - 16, gy + gh - (120 if desc else 74) - 16, guest, desc,
                  HL["name"], HL["name_ink"], HL["name_ink"])
         ep_pill(d, gx + gw - 16, gy + 16, ep, fill=HL["pill"])
+    elif layout == "X":
+        header(fg, d, XMAS["cream"], XMAS["cream"], XMAS["navy"])
+        d.rounded_rectangle((gx - 6, gy - 6, gx + gw + 5, gy + gh + 5), radius=38, outline=XMAS["gold"], width=10)
+        name_box(d, gx + 24, gy + 24, guest, desc, XMAS["gold"], XMAS["navy"], XMAS["navy"])
+        ep_pill(d, gx + gw - 24, gy + 24, ep, fill=XMAS["navy"])
+        holly(fg, gx + gw - 6, gy + gh - 46, 0.75, 170)
+        holly(fg, 1000, HEAD_Y + 40, 0.75, -25)
     elif layout == "B":
         header(fg, d, GREEN, GREEN)
         d.rounded_rectangle((gx - 4, gy - 4, gx + gw + 3, gy + gh + 3), radius=36, outline=GREEN, width=8)
@@ -255,6 +297,46 @@ def build_foreground(layout, spec, guest, desc, ep):
         ep_pill(d, gx + gw - 24, gy + 24, ep)
     cta(d, spec["cta"])
     return fg
+
+
+# ---------- falling snow (layout X) ----------
+
+def make_snow(spec, tmp, secs=12, fps=30, n=150, seed=7):
+    """A seamless 12 s loop of falling snow, kept off the video window, caption box and button."""
+    import math, random
+    rnd = random.Random(seed)
+    mask = Image.new("L", (W, H), 255)
+    md = ImageDraw.Draw(mask)
+    for (x, y, w, h, r) in spec["windows"]:
+        md.rounded_rectangle((x - 8, y - 8, x + w + 8, y + h + 8), radius=r + 8, fill=0)
+    md.rounded_rectangle((60, spec["cap"]["top"], 1020, spec["cap"]["top"] + 200), radius=30, fill=0)
+    md.rectangle((0, HEAD_Y - 20, 860, HEAD_Y + 170), fill=0)  # keep the header (tile, wordmark, tag) clear
+    c = spec["cta"]
+    md.rounded_rectangle((c["x"] - 6, c["y"] - 6, c["x"] + c["w"] + 6, c["y"] + 98), radius=50, fill=0)
+    flakes = []
+    for _ in range(n):
+        k = rnd.choice([1, 1, 2])  # screen heights fallen per loop -> speed, so the loop is seamless
+        flakes.append(dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), k=k, r=rnd.uniform(2.5, 7) * (0.8 + 0.25 * k),
+                           sway=rnd.uniform(8, 26), ph=rnd.uniform(0, 6.28), a=rnd.randint(150, 235)))
+    d = os.path.join(tmp, "snow")
+    os.makedirs(d)
+    frames = secs * fps
+    for f in range(frames):
+        t = f / frames
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        for fl in flakes:
+            y = (fl["y"] + fl["k"] * (H + 40) * t) % (H + 40) - 20
+            x = fl["x"] + fl["sway"] * math.sin(2 * math.pi * t * 2 + fl["ph"])
+            r = fl["r"]
+            dr.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, fl["a"]))
+        a = im.split()[3]
+        im.putalpha(Image.composite(a, Image.new("L", (W, H), 0), mask))
+        im.save(os.path.join(d, f"{f:04d}.png"), compress_level=1)
+    out = os.path.join(tmp, "snow.mov")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", os.path.join(d, "%04d.png"),
+         "-c:v", "qtrle", out])
+    return out
 
 
 # ---------- captions ----------
@@ -407,7 +489,7 @@ def main():
     ap.add_argument("--video", required=True, help="Zoom recording (any size)")
     ap.add_argument("--start", help="clip start in the recording, e.g. 12:03.5")
     ap.add_argument("--end", help="clip end in the recording")
-    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H", "J", "K"])
+    ap.add_argument("--layout", required=True, choices=["D", "E", "A", "B", "G", "H", "J", "K", "X"])
     ap.add_argument("--guest", required=True, help="guest name as it should appear")
     ap.add_argument("--desc", default="", help='short description, e.g. "World-renowned cellist"')
     ap.add_argument("--ep", required=True, help="episode number from the MTC - Guests sheet")
@@ -437,6 +519,8 @@ def main():
         GREEN, TEAL, ORANGE, PAPER = "#0D1118", "#0558CE", "#FBC45F", "#E6E7E9"
         ACCENT, LINE = "#CAA3B8", "#D94E53"  # light pink (name box, button), darker pink (lines)
         ARTWORK = os.path.join(ROOT, "assets", "artwork-dig.png")
+    if a.layout == "X":
+        ARTWORK = os.path.join(ROOT, "assets", "artwork-christmas.png")
     if a.layout in ("H", "K"):
         NAVY, BLUE, PINK, RED, GREY = "#0D1118", "#0558CE", "#CAA3B8", "#D94E53", "#E6E7E9"
         if a.dig_look == "blue":
@@ -473,6 +557,7 @@ def main():
         fg_path = os.path.join(tmp, "fg.png")
         fg.save(fg_path)
         caps = build_captions(words, spec, tmp, duration)
+        snow = make_snow(spec, tmp) if a.layout == "X" else None
 
         # crops for each video window
         crops = []
@@ -492,7 +577,12 @@ def main():
                         f"crop={w}:{h},setsar=1[v{i}]")
             filt.append(f"[{last}][v{i}]overlay={x}:{y}:shortest=1[b{i}]")
             last = f"b{i}"
-        filt.append(f"[{last}][1:v]overlay=0:0[f]")
+        filt.append(f"[{last}][1:v]overlay=0:0[f0]")
+        if snow:
+            filt.append("[3:v]format=rgba[sn]")
+            filt.append("[f0][sn]overlay=0:0:shortest=0:eof_action=repeat[f]")
+        else:
+            filt.append("[f0]null[f]")
         filt.append("[2:v]format=rgba[c]")
         filt.append("[f][c]overlay=0:0:eof_action=pass,format=yuv420p[out]")
         af = []
@@ -505,6 +595,7 @@ def main():
         audio_filter = ",".join(af)
         cmd = (["ffmpeg", "-y", "-loglevel", "error"] + inp +
                ["-loop", "1", "-i", fg_path, "-f", "concat", "-safe", "0", "-i", caps,
+                ] + (["-stream_loop", "-1", "-i", snow] if snow else []) + [
                 "-filter_complex", ";".join(filt), "-map", "[out]", "-map", "0:a?",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30",
                 "-af", audio_filter, "-c:a", "aac", "-b:a", "160k", "-t", f"{duration:.3f}", "-movflags", "+faststart", a.out])
