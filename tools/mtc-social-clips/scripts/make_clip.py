@@ -34,6 +34,7 @@ INK = "#1f1f1f"
 HL = {}  # second Dig look colours (layout H), set in main from --dig-look
 ACCENT = LINE = ORANGE  # name box / button, and thin lines (pinks in The Dig palette)
 DIG = False  # set by --dig: The Dig palette and artwork
+NAME_POS = "tl"  # set by --name-pos: tl (top left of the guest video, default) or bl (bottom left, clear of the guest's face)
 
 
 # ---------- helpers ----------
@@ -134,6 +135,16 @@ def name_box(d, x, y, name, desc, fill, name_ink, desc_ink):
         d.text((x + 28, y + 66), desc, font=fd, fill=desc_ink)
 
 
+def name_xy(spec, gx, gy, gw, gh, desc):
+    """Top-left corner of the guest name box. 'bl' puts it bottom left of the guest's video (above the seam
+    captions in stacked layouts) for guests whose face sits top left in the frame."""
+    if NAME_POS != "bl":
+        return gx + 36, gy + 28
+    bh = 120 if desc else 74
+    stacked = spec["cap"]["mode"] == "seam"
+    return gx + 36, gy + gh - bh - (66 if stacked else 20)
+
+
 def ep_pill(d, right, y, ep, fill=None):
     f = font("ExtraBold", 32)
     label = f"DIG EP. {ep}" if DIG else f"EP. {ep}"
@@ -203,7 +214,7 @@ def build_foreground(layout, spec, guest, desc, ep):
     gx, gy, gw, gh, _ = spec["windows"][spec["guest_win"]]
     if layout in ("D", "E"):
         header(fg, d, INK, "#ffffff")
-        name_box(d, gx + 36, gy + 28, guest, desc, ORANGE, GREEN, GREEN)
+        name_box(d, *name_xy(spec, gx, gy, gw, gh, desc), guest, desc, ORANGE, GREEN, GREEN)
         ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout in ("A", "G"):
         header(fg, d, PAPER, PAPER, TEAL)
@@ -214,14 +225,14 @@ def build_foreground(layout, spec, guest, desc, ep):
         else:
             d.rectangle((0, gy, W, gy + 5), fill=LINE)
             d.rectangle((0, gy + gh - 6, W, gy + gh - 1), fill=LINE)
-        name_box(d, gx + 36, gy + 28, guest, desc, ACCENT, GREEN, GREEN)
+        name_box(d, *name_xy(spec, gx, gy, gw, gh, desc), guest, desc, ACCENT, GREEN, GREEN)
         ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout == "J":
         header(fg, d, GREEN, GREEN)
         for (_, wy, _, wh, _) in spec["windows"]:
             d.rectangle((0, wy, W, wy + 5), fill=GREEN)
             d.rectangle((0, wy + wh - 6, W, wy + wh - 1), fill=GREEN)
-        name_box(d, gx + 36, gy + 28, guest, desc, GREEN, PAPER, ORANGE)
+        name_box(d, *name_xy(spec, gx, gy, gw, gh, desc), guest, desc, GREEN, PAPER, ORANGE)
         ep_pill(d, gx + gw - 36, gy + 28, ep)
     elif layout == "H":
         header(fg, d, HL["ink"], HL["tile_border"], HL["tag"])
@@ -412,13 +423,16 @@ def main():
     ap.add_argument("--dig", action="store_true", help="The Dig colours (navy/blue/yellow palette from The Dig artwork, THE DIG! tag; layouts A and G)")
     ap.add_argument("--dig-look", default="blue", choices=["blue", "grey", "pink"],
                     help="layout H (second Dig look): blue or grey background")
+    ap.add_argument("--name-pos", default="tl", choices=["tl", "bl"],
+                    help="guest name box position in layouts D, E, A, G, J: tl = top left (default), bl = bottom left (use when the name box would cover the guest's face)")
     ap.add_argument("--model", default="small.en", help="faster-whisper model for transcription")
     ap.add_argument("--fade", type=float, default=0.3, help="length in seconds of the audio fade-out at the end (shorten it when another speaker comes in right after the last wanted word)")
     a = ap.parse_args()
 
     start, end = tsec(a.start), tsec(a.end)
-    global DIG, GREEN, TEAL, ORANGE, PAPER, ARTWORK, ACCENT, LINE
+    global DIG, GREEN, TEAL, ORANGE, PAPER, ARTWORK, ACCENT, LINE, NAME_POS
     DIG = a.dig
+    NAME_POS = a.name_pos
     if DIG:  # colours and artwork taken from The Dig artwork (navy, blue, yellow shovel, light grey)
         GREEN, TEAL, ORANGE, PAPER = "#0D1118", "#0558CE", "#FBC45F", "#E6E7E9"
         ACCENT, LINE = "#CAA3B8", "#D94E53"  # light pink (name box, button), darker pink (lines)
