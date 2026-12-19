@@ -6,7 +6,7 @@ Layouts
   E  cream, guest on top and Mike below (side-by-side Zoom recording)
   A  second-clip look: deep green, artwork tile at top left
   B  second-clip look: orange, framed video, artwork badge bottom left
-  X  Christmas Dig look: deep red, falling snow, gold-framed video, holly, Christmas artwork tile
+  X  Christmas Dig look: deep red, falling snow, gold-framed video, holly, Dig artwork tile
      (use with --dig; --guest is the gold title box, e.g. "The Turkey Song")
 
 Example
@@ -519,8 +519,6 @@ def main():
         GREEN, TEAL, ORANGE, PAPER = "#0D1118", "#0558CE", "#FBC45F", "#E6E7E9"
         ACCENT, LINE = "#CAA3B8", "#D94E53"  # light pink (name box, button), darker pink (lines)
         ARTWORK = os.path.join(ROOT, "assets", "artwork-dig.png")
-    if a.layout == "X":
-        ARTWORK = os.path.join(ROOT, "assets", "artwork-christmas.png")
     if a.layout in ("H", "K"):
         NAVY, BLUE, PINK, RED, GREY = "#0D1118", "#0558CE", "#CAA3B8", "#D94E53", "#E6E7E9"
         if a.dig_look == "blue":
