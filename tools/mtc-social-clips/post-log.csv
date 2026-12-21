@@ -1,4 +1,22 @@
 date,platform,guest_or_episode,clip_type,hook_style,time,reach,views,avg_watch_s,reactions,comments,shares,saves,test,buffer_post_id
+2026-12-14,Instagram,Johnny Ball ep 618,guest clip,hook-first,18:09,493,665,10.56,16,2,4,0,6pm hashtags=2,6b1d8fd0e4127730e1781612
+2026-12-14,X,Johnny Ball ep 618,guest clip,hook-first,14:03,,650,,6,0,5,,hashtags=0,6b1d8fcf6424bceeb230703d
+2026-12-14,Facebook,Johnny Ball ep 618,guest clip,hook-first,12:31,167,200,,5,0,0,,hashtags=1,6b1d8fc2bc9ba00e327f3613
+2026-12-13,X,Pierre Novellie The Dig ep 30,guest clip,hook-first,14:02,,572,,4,0,4,,hashtags=0,6b1a6210f8bdb4a1b1c251f6
+2026-12-13,Instagram,Pierre Novellie The Dig ep 30,guest clip,hook-first,12:33,2892,3888,6.01,12,0,5,1,lunchtime hashtags=2,6b1a620f5249862a548f5895
+2026-12-13,Facebook,Pierre Novellie The Dig ep 30,guest clip,hook-first,12:31,214,231,,2,0,0,,hashtags=2,6b1a620f1c984e8abe13b655
+2026-12-11,X,Pierre Novellie The Dig ep 30,guest clip,hook-first,14:03,,521,,6,0,4,,hashtags=0,6b1a620e1c984e8abe13b5c0
+2026-12-11,Instagram,Pierre Novellie The Dig ep 30,guest clip,hook-first,12:34,4785,7025,11.26,51,0,5,16,lunchtime hashtags=1,6b1a620df8bdb4a1b1c251cf
+2026-12-11,Facebook,Pierre Novellie The Dig ep 30,guest clip,hook-first,12:31,299,329,,4,0,0,,hashtags=1,6b1a620e65cd15da03506718
+2026-12-10,X,Taj Atwal ep 617,guest clip,hook-first,14:04,,563,,6,0,4,,hashtags=0,6b16f5776e5e5c39661d7f6c
+2026-12-10,Instagram,Taj Atwal ep 617,guest clip,hook-first,12:32,327,400,3.82,5,0,1,0,lunchtime hashtags=1,6b16f578d2b93f464cf5ea39
+2026-12-10,Facebook,Taj Atwal ep 617,guest clip,hook-first,12:31,243,261,,3,0,0,,hashtags=2,6b16f577d9995ed1b16467e7
+2026-12-09,X,Taj Atwal ep 617,guest clip,hook-first,14:03,,512,,4,0,4,,hashtags=1,6b16f5756adf7a9748cd937f
+2026-12-09,Instagram,Taj Atwal ep 617,guest clip,hook-first,12:33,256,322,3.96,3,0,1,0,lunchtime hashtags=2,6b16f576d9995ed1b164674f
+2026-12-09,Facebook,Taj Atwal ep 617,guest clip,hook-first,12:31,219,225,,0,0,0,,hashtags=0,6b16f574b0836c702c119996
+2026-12-08,X,Taj Atwal ep 617,guest clip,hook-first,14:03,,470,,6,0,4,,hashtags=1,6b1454411835e1e9e9d22eb8
+2026-12-08,Instagram,Taj Atwal ep 617,guest clip,hook-first,12:33,1010,1355,6.21,12,1,4,2,lunchtime hashtags=0,6b145442917a597feb458ad5
+2026-12-08,Facebook,Taj Atwal ep 617,guest clip,hook-first,12:31,262,284,,0,0,0,,hashtags=2,6b1454406f7991d6c5ccc6e1
 2026-12-07,X,Taj Atwal ep 617,guest clip,hook-first,14:55,,649,,10,1,4,,hashtags=0,6b14543f1c202fc1dc0e3d9d
 2026-12-07,Instagram,Taj Atwal ep 617,guest clip,hook-first,12:32,441,686,6.84,12,0,5,1,lunchtime hashtags=2,6b1454401c202fc1dc0e3dfb
 2026-12-07,Facebook,Taj Atwal ep 617,guest clip,hook-first,12:31,224,233,,2,0,0,,hashtags=1,6b14543e917a597feb4589db
