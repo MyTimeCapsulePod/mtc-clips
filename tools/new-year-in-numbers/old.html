@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;src:url(../mtc-clips/tools/mtc-social-clips/fonts/Fraunces.ttf);font-weight:100 900}
+@font-face{font-family:Po;src:url(../mtc-clips/tools/mtc-social-clips/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Po;src:url(../mtc-clips/tools/mtc-social-clips/fonts/Poppins-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#355C45;--gd:#294636;--t:#22B1AB;--o:#FEA634;--p:#F2EEE6;--ink:#1f1f1f}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--p);font-family:Po;font-weight:700}
+#w{position:absolute;left:0;top:0;width:1080px;will-change:transform}
+.s{position:absolute;left:0;width:1080px;height:1921px;overflow:hidden}
+.hd{position:absolute;left:64px;top:262px;display:flex;align-items:center;gap:26px;font-family:Fr;font-weight:900;font-size:58px;letter-spacing:-.5px}
+.hd img{width:140px;height:140px;border:5px solid #fff;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.a{position:absolute}
+.num{position:absolute;left:58px;font-weight:800;letter-spacing:-.045em;line-height:.86;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{position:absolute;left:64px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+</style></head><body><div id="w"></div><script>
+const BAR=60/112*4, IMG='../mtc-clips/tools/mtc-social-clips/assets/';
+const C={g:'#355C45',gd:'#294636',t:'#22B1AB',o:'#FEA634',p:'#F2EEE6',ink:'#1f1f1f',dk:'#14342a'};
+const D=[2,2,2,2,2.5,2,2,2,2.5]; const ST=[0]; D.forEach((d,i)=>ST.push(ST[i]+d*BAR));
+const W=document.getElementById('w');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), out=x=>1-Math.pow(1-cl(x),4), io=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const S=[];
+function sc(bg,fg,html,upd,hd=true,dig=false){const e=document.createElement('div');e.className='s';e.style.cssText=`top:${S.length*1920}px;background:${bg};color:${fg}`;
+ e.innerHTML=(hd?`<div class="hd"><img src="${IMG}${dig?'artwork-dig.png':'artwork.jpg'}"><span>MY TIME CAPSULE</span></div>`:'')+html;W.appendChild(e);S.push(upd);const q=s=>e.querySelector(s);e.q=q;return e}
+const bands=window.BANDS||[];
+// 0 happy new year
+const e0=sc(C.p,C.g,`
+ <div class="big" style="top:470px;font-size:148px;line-height:1">Happy<br>New Year!</div>
+ <div class="a" id="yr" style="left:64px;top:850px;width:952px;height:330px;background:${C.o};border-radius:36px;overflow:hidden;color:${C.g};font-weight:800;font-size:330px;line-height:330px;letter-spacing:-.04em">
+  <span class="a" style="left:86px;top:0">202</span><div class="a" id="roll" style="left:672px;top:0;line-height:330px"><div style="height:330px">6</div><div style="height:330px">7</div></div></div>
+ <div class="big" style="top:1240px;font-size:76px;color:${C.ink}">Our podcast<br>in numbers</div>`,
+ t=>{const k=out((t-BAR*.5)/.55);e0.q('#roll').style.transform=`translateY(${-330*k}px)`});
+// 1 episodes
+let cells='';const cols=36,rows=18,pt=26.6;for(let i=0;i<620;i++)cells+=`<i class="a" style="left:${(i%cols)*pt}px;top:${Math.floor(i/cols)*pt}px;width:20px;height:20px;border-radius:5px;background:${C.g}"></i>`;
+const e1=sc(C.o,C.g,`<div class="num" id="n" style="top:478px;font-size:400px">0</div>
+ <div class="big" style="top:850px;font-size:70px">episodes<br>since April 2020</div>
+ <div class="a" id="gr" style="left:66px;top:1040px;width:950px;height:620px"></div>`,
+ t=>{const k=out((t+.15)/1.7),n=Math.round(620*k);e1.q('#n').textContent=n;const c=e1.cs;for(let i=0;i<620;i++)c[i].style.opacity=i<n?1:.16});
+e1.q('#gr').innerHTML=cells;e1.cs=[...e1.q('#gr').children];
+// 2 guests
+const N=`Stephen Fry|Caroline Quentin|David Mitchell|Rebecca Front|Rob Brydon|Arabella Weir|Stephen K. Amos|Lou Sanders|Sanjeev Bhaskar|Maisie Adam|Linford Christie|Andi Osho|Harry Hill|Zoe Lyons|Dara Ó Briain|Ella Eyre|Lee Mack|Lisa Riley|Mark Gatiss|Suzi Ruffell|Ross Noble|Beth Rigby|Josh Widdicombe|Dame Evelyn Glennie|Rick Wakeman|Su Pollard|David Baddiel|Fern Britton|Jason Manford|Toyah Willcox|Sir David Jason|Natascha McElhone|Sir Tony Robinson|Bridget Christie|Chris Tarrant|Amanda Barrie`.split('|');
+let rowsH='';for(let r=0;r<6;r++){const a=N.slice(r*6,r*6+6);rowsH+=`<div class="a nr" style="top:${r*98}px;white-space:nowrap;font-size:62px;line-height:98px;font-weight:800;letter-spacing:-.02em;color:${r%2?C.p:C.dk}">${[...a,...a].map(x=>`<span style="margin-right:58px">${x}</span>`).join('')}</div>`}
+const e2=sc(C.t,C.dk,`<div class="num" id="n" style="top:478px;font-size:400px">0</div>
+ <div class="big" style="top:850px;font-size:70px">different guests</div>
+ <div class="a" style="left:0;top:985px;width:1080px;height:600px;overflow:hidden">${rowsH}</div>`,
+ t=>{e2.q('#n').textContent=Math.round(580*out((t+.15)/1.4))+'+';e2.querySelectorAll('.nr').forEach((x,i)=>{x.style.transform=`translateX(${i%2?-900+t*88-i*30:-30-t*88-i*45}px)`})});
+// 3 minutes
+const e3=sc(C.g,C.p,`<div class="num" id="n" style="top:500px;font-size:282px;color:${C.o}">0</div>
+ <div class="big" style="top:775px;font-size:70px">minutes of podcast</div>
+ <div class="a" id="wv" style="left:64px;top:910px;width:952px;height:400px"></div>
+ <div class="big" id="h" style="top:1365px;font-size:70px">That’s 658 hours.</div>`,
+ (t,T)=>{e3.q('#n').textContent=fmt(39486*out((t+.15)/2));const f=bands[cl(Math.round(T*30),0,bands.length-1)]||[];const c=e3.q('#wv').children;for(let i=0;i<30;i++){const v=Math.max(.06,Math.pow(f[i]||0,2.5));c[i].style.height=400*v+'px';c[i].style.top=200-200*v+'px'}
+  const k=out((t-BAR*.96)/.45);e3.q('#h').style.opacity=k;e3.q('#h').style.transform=`translateY(${(1-k)*36}px)`});
+e3.q('#wv').innerHTML=Array.from({length:30},(_,i)=>`<i class="a" style="left:${i*32.1}px;width:21px;border-radius:11px;background:${C.t}"></i>`).join('');
+// 4 calendar, January 2027 starts on a Friday
+let cal='';'MTWTFSS'.split('').forEach((d,i)=>cal+=`<div class="a" style="left:${i*136}px;top:0;width:126px;text-align:center;font-size:40px;color:${C.g}">${d}</div>`);
+for(let d=1;d<=31;d++){const p=d+3,x=p%7,y=Math.floor(p/7);cal+=`<div class="a d" style="left:${x*136}px;top:${66+y*116}px;width:126px;height:106px;border-radius:18px;font-size:52px;font-weight:800;line-height:106px;text-align:center">${d}</div>`}
+const e4=sc(C.p,C.g,`<div class="big" style="top:455px;font-size:70px">Press play on New Year’s<br>Day, never stop, and<br>you’d finish on</div>
+ <div class="big" id="d28" style="top:690px;font-size:142px;color:${C.g};white-space:nowrap">28 January</div>
+ <div class="a" id="cal" style="left:69px;top:885px;width:950px;height:680px">${cal}</div>`,
+ t=>{const n=28*cl((t-.25)/2.15);e4.querySelectorAll('.d').forEach((x,i)=>{const on=i<n-.001&&n>0;const last=i==27&&on;x.style.background=last?C.g:on?C.o:'#e4dece';x.style.color=last?C.p:C.g;x.style.transform=last?`scale(${1+.16*(1-out((t-2.4)/.5))+.06})`:'none'});
+  const k=out((t-2.36)/.4);e4.q('#d28').style.opacity=k;e4.q('#d28').style.transform=`translateY(${(1-k)*30}px)`});
+// 5 keep / bury
+const cap=(c)=>`<div class="a it" style="width:150px;height:150px;border-radius:32px;background:${c}"></div>`;
+const e5=sc(C.t,C.dk,`<div class="num" id="k" style="top:462px;font-size:250px">0</div>
+ <div class="big" style="top:700px;font-size:70px">things kept</div>
+ <div class="a" style="left:0;top:1010px;width:1080px;height:911px;background:${C.gd}"></div>
+ <div class="a" id="its" style="left:0;top:0">${cap(C.p)+cap(C.p)+cap(C.p)+cap(C.p)+cap(C.o)}</div>
+ <div class="num" id="b" style="top:1200px;font-size:250px;color:${C.o}">0</div>
+ <div class="big" style="top:1438px;font-size:70px;color:${C.p}">things buried forever</div>`,
+ t=>{e5.q('#k').textContent=fmt(2300*out((t+.15)/1.3))+'+';const td=BAR*.86,f=cl((t-td)/.42);[...e5.q('#its').children].forEach((x,i)=>{let y=846;if(i==4){y=846+ (f<1?f*f:1)*204}x.style.left=64+i*200+'px';x.style.top=y+'px'});
+  const kb=out((t-td-.3)/1.1);e5.q('#b').textContent=Math.round(580*kb)+'+';e5.q('#b').style.opacity=cl((t-td-.25)/.15);});
+// 6 the dig
+const e6=sc('#0D1118','#E6E7E9',`<div class="a" id="aw" style="left:115px;top:262px;width:850px;height:850px"><img src="${IMG}artwork-dig.png" style="width:850px"></div>
+ <div class="num" id="n" style="top:1165px;font-size:330px;color:#CAA3B8">0</div>
+ <div class="big" id="l" style="top:1200px;left:500px;font-size:70px">episodes of<br>The Dig<br>since May</div>
+ <div class="a" id="new" style="left:64px;top:1480px;height:104px;padding:0 40px;border-radius:52px;background:#0558CE;color:#fff;font-size:48px;line-height:106px;white-space:nowrap">Number 32 is out today</div>`,
+ t=>{e6.q('#n').textContent=Math.round(31*out((t+.1)/1.1));const k=out((t-BAR*.96)/.4);e6.q('#new').style.opacity=k;e6.q('#new').style.transform=`translateY(${(1-k)*30}px)`},false);
+// 7 places
+const P=[['Kitchens','like Arthur Smith’s and Rick Wakeman’s'],['A pub','with Barry Cryer'],['The Ivy','with Sir David Jason'],['The Arctic','with Tom Bailey']];
+const e7=sc(C.g,C.p,`<div class="big" style="top:466px;font-size:62px">Guests have joined us from…</div>`+P.map((p,i)=>`<div class="a pl" style="left:64px;top:${590+i*238}px"><div style="font-weight:800;font-size:142px;line-height:1.04;letter-spacing:-.035em;color:${i%2?C.p:C.o}">${p[0]}</div><div style="font-size:46px;line-height:1.2">${p[1]}</div></div>`).join(''),
+ t=>{e7.querySelectorAll('.pl').forEach((x,i)=>{const k=out((t-.12-i*BAR*.375)/.35);x.style.opacity=k;x.style.transform=`translateX(${(1-k)*-70}px)`})});
+// 8 thanks
+const e8=sc(C.o,C.g,`<img class="a" id="aw" src="${IMG}artwork.jpg" style="left:265px;top:285px;width:550px;height:550px;border:12px solid #fff;box-shadow:0 18px 44px rgba(41,70,54,.35)">
+ <div class="big" style="top:920px;left:0;width:1080px;text-align:center;font-size:132px;line-height:1.02">Thank you<br>for listening</div>
+ <div class="big" id="b" style="top:1245px;left:0;width:1080px;text-align:center;font-size:64px;line-height:1.2">Happy New Year<br>from Mike and John</div>`,
+ t=>{const k=out((t+.2)/.8);e8.q('#aw').style.transform=`rotate(${-3-9*(1-k)}deg) scale(${.86+.14*k})`;const b=out((t-BAR*.96)/.45);e8.q('#b').style.opacity=b;e8.q('#b').style.transform=`translateY(${(1-b)*30}px)`},false);
+const TR=.5; // scroll lands just after each downbeat
+window.seek=T=>{let y=0;for(let i=1;i<S.length;i++)y+=io((T-ST[i]+TR*.62)/TR);W.style.transform=`translateY(${-1920*y}px)`;S.forEach((u,i)=>{if(Math.abs(i-y)<1)u(T-ST[i],T)})};
+window.ST=ST;window.TOTAL=42.4;
+document.querySelectorAll('.s').forEach((e,i)=>S[i](99,0));seek(0);
+</script></body></html>
